@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2481cc"><title>supertg</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="auth" class="auth-wrap">
+      <div class="brand-mark">➤</div><h1>supertg</h1><p class="muted">Твой личный мессенджер</p>
+      <form id="authForm" class="panel auth-panel">
+        <div class="tabs"><button type="button" class="tab active" data-auth="login">Войти</button><button type="button" class="tab" data-auth="register">Регистрация</button></div>
+        <label>Имя пользователя<input id="username" autocomplete="username" minlength="3" maxlength="20" required placeholder="например, alex"></label>
+        <label>Пароль<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Не менее 8 символов"></label>
+        <button class="primary wide" id="authSubmit">Войти</button><p id="authError" class="error"></p>
+      </form>
+      <p class="tiny muted">Не используй пароль от других аккаунтов.</p>
+    </section>
+    <section id="messenger" class="messenger hidden">
+      <aside class="sidebar">
+        <header class="side-head"><div class="brand-small">➤</div><strong>supertg</strong><button id="settingsBtn" class="icon-btn" aria-label="Настройки">⚙</button></header>
+        <div class="me-line"><div class="avatar" id="myAvatar">?</div><div class="grow"><b id="myName"></b><small>мой аккаунт</small></div><button id="logout" class="icon-btn" title="Выйти">↪</button></div>
+        <div class="search-wrap"><span>⌕</span><input id="search" placeholder="Поиск пользователей"></div>
+        <div class="section-label">ЧАТЫ И ПОИСК</div><div id="userList" class="user-list"><div class="empty-hint">Найди собеседника по имени</div></div>
+      </aside>
+      <section class="chat-area">
+        <div id="noChat" class="empty-chat"><div class="empty-logo">➤</div><h2>supertg</h2><p>Выбери собеседника или найди пользователя</p></div>
+        <div id="activeChat" class="hidden chat-shell">
+          <header class="chat-head"><button id="backBtn" class="icon-btn mobile-only">‹</button><div class="avatar" id="peerAvatar">?</div><div class="grow"><b id="peerName"></b><small>личный чат</small></div><button id="chatSettings" class="icon-btn">⋮</button></header>
+          <div id="messages" class="messages"></div>
+          <div class="composer">
+            <button id="attachBtn" class="icon-btn" title="Вложения">＋</button>
+            <input id="messageInput" placeholder="Сообщение..." autocomplete="off">
+            <button id="sendBtn" class="send-btn" aria-label="Отправить">➤</button>
+            <button id="recordBtn" class="record-btn" title="Записать голосовое">🎙</button>
+            <button id="videoBtn" class="record-btn" title="Записать видеокружочек">◉</button>
+          </div>
+          <div id="recordPanel" class="record-panel hidden"><span id="recordLabel">Идёт запись…</span><button id="cancelRecord" class="text-btn">Отмена</button><button id="finishRecord" class="primary">Готово</button></div>
+        </div>
+      </section>
+      <div id="settings" class="settings hidden">
+        <div class="settings-card"><div class="settings-head"><b>Настройки</b><button id="closeSettings" class="icon-btn">✕</button></div>
+          <p class="muted">Оформление</p><div class="theme-options"><button data-theme="light">☀ Светлая</button><button data-theme="dark">☾ Тёмная</button><button data-theme="blue">❄ Голубая</button></div>
+          <p class="muted">Аккаунт</p><div id="settingsUser" class="settings-user"></div>
+          <p class="tiny muted">Настройки темы сохраняются в этом браузере.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
